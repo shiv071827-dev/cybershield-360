@@ -1,0 +1,81 @@
+/* Controlled Cinematic Motion & Reduced-Motion Overrides */
+
+.reveal-target {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scroll-cue__line {
+  width: 24px;
+  height: 1.5px;
+  background: var(--accent-cyan);
+  animation: pulseCue 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseCue {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-target,
+  .reveal-target.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-cue__line {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+:root[data-reduced-motion="true"] .reveal-target,
+:root[data-reduced-motion="true"] .reveal-target.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+:root[data-reduced-motion="true"] .scroll-cue__line {
+  animation: none;
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

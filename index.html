@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBERSHIELD 360 — Your Digital World. Your Shield.</title>
+    <meta
+      name="description"
+      content="CYBERSHIELD 360 is an interactive cyber safety and digital fraud awareness platform helping students, families, and senior citizens recognize digital threats."
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="a11y.skipLink">Skip to main content</a>
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Single Continuous Transparent 3D Canvas Stage -->
+    <div class="canvas-stage" aria-hidden="true">
+      <canvas id="world-canvas"></canvas>
+    </div>
+
+    <!-- Graceful WebGL Fallback -->
+    <div id="webgl-fallback" class="webgl-fallback" aria-hidden="true" hidden>
+      <svg
+        class="webgl-fallback__shield"
+        viewBox="0 0 240 280"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M120 14L214 52V132C214 196 173 246 120 266C67 246 26 196 26 132V52L120 14Z"
+          fill="#0f172a"
+          stroke="#2563eb"
+          stroke-width="4"
+        />
+        <path
+          d="M120 34L194 64V130C194 182 161 224 120 242C79 224 46 182 46 130V64L120 34Z"
+          fill="#111827"
+          stroke="#06b6d4"
+          stroke-width="2"
+        />
+        <rect x="92" y="122" width="56" height="46" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2.5" />
+        <path d="M103 122V108C103 98.6 110.6 91 120 91C129.4 91 137 98.6 137 108V122" stroke="#06b6d4" stroke-width="4" />
+        <circle cx="120" cy="142" r="5" fill="#06b6d4" />
+      </svg>
+    </div>
+
+    <!-- Enterprise Top Navigation -->
+    <header id="site-header" class="site-header">
+      <div class="site-header__inner">
+        <a href="#hero" class="brand-mark" data-nav-target="hero">
+          <span class="brand-mark__badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2L20 5.5V11.5C20 16.8 16.5 21 12 22.5C7.5 21 4 16.8 4 11.5V5.5L12 2Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+            </svg>
+          </span>
+          <span class="brand-mark__text">
+            <span class="brand-mark__title"><span data-i18n="brand.title">CYBERSHIELD</span> <span class="brand-mark__accent" data-i18n="brand.accent">360</span></span>
+            <span class="brand-mark__credit" data-i18n="brand.credit">Developed by ShivaShankarTC, PrajwalRaj, Preetham, PrajwalM</span>
+          </span>
+        </a>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary sections">
+          <a href="#hero" class="primary-nav__link" data-nav-target="hero" data-i18n="nav.home" aria-current="true">Home</a>
+          <a href="#explore" class="primary-nav__link" data-nav-target="explore" data-i18n="nav.world">Chapters</a>
+          <a href="#chapter-phishing" class="primary-nav__link" data-nav-target="chapter-phishing" data-i18n="nav.phishing">Phishing</a>
+          <a href="#chapter-upi" class="primary-nav__link" data-nav-target="chapter-upi" data-i18n="nav.upi">UPI &amp; QR</a>
+          <a href="#scam-lab" class="primary-nav__link" data-nav-target="scam-lab" data-i18n="nav.lab">Scam Lab</a>
+          <a href="#safety-guide" class="primary-nav__link" data-nav-target="safety-guide" data-i18n="nav.guide">Safety Guide</a>
+          <a href="#community" class="primary-nav__link" data-nav-target="community" data-i18n="nav.community">Community</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="sound-toggle-btn"
+            class="icon-btn"
+            aria-pressed="false"
+            aria-label="Unmute background video sound"
+          >
+            <span data-sound-icon aria-hidden="true">🔇</span>
+            <span class="icon-btn__text" data-sound-label>Sound Off</span>
+          </button>
+
+          <button
+            type="button"
+            id="a11y-trigger"
+            class="icon-btn"
+            aria-expanded="false"
+            aria-controls="a11y-panel"
+            aria-label="Open display and accessibility controls"
+          >
+            <span aria-hidden="true">⚙</span>
+            <span class="icon-btn__text" data-i18n="nav.accessibility">Accessibility</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="icon-btn mobile-menu-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Accessibility, Theme, Sound & Language Drawer -->
+    <aside id="a11y-panel" class="a11y-panel" aria-label="Display and accessibility settings" hidden>
+      <div class="a11y-panel__header">
+        <h2 class="a11y-panel__title" data-i18n="a11y.title">Display &amp; Accessibility</h2>
+        <button type="button" id="a11y-close" class="a11y-close-btn" aria-label="Close settings">✕</button>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-group__label" data-i18n="a11y.themeLabel">Theme Mode</span>
+        <div id="a11y-theme-options" class="segmented-control segmented-control--two" role="group" aria-label="Theme mode"></div>
+      </div>
+
+      <div class="a11y-group">
+        <button type="button" id="a11y-sound-toggle" class="a11y-toggle-row" aria-pressed="false">
+          <span data-i18n="a11y.soundLabel">Background Media Sound</span>
+          <strong data-toggle-state>Off</strong>
+        </button>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-group__label" data-i18n="a11y.qualityLabel">3D Graphics Quality</span>
+        <div id="a11y-quality-options" class="segmented-control" role="group" aria-label="3D quality level"></div>
+      </div>
+
+      <div class="a11y-group">
+        <button type="button" id="a11y-reduced-motion" class="a11y-toggle-row" aria-pressed="false">
+          <span data-i18n="a11y.reducedMotion">Reduced Motion</span>
+          <strong data-toggle-state>Off</strong>
+        </button>
+      </div>
+
+      <div class="a11y-group">
+        <button type="button" id="a11y-large-text" class="a11y-toggle-row" aria-pressed="false">
+          <span data-i18n="a11y.textSize">Larger Text</span>
+          <strong data-toggle-state>Off</strong>
+        </button>
+      </div>
+
+      <div class="a11y-group">
+        <span class="a11y-group__label" data-i18n="a11y.languageLabel">Language (English / ಕನ್ನಡ)</span>
+        <div id="a11y-language-options" class="segmented-control segmented-control--two" role="group" aria-label="Language selection"></div>
+        <p id="a11y-lang-notice" class="a11y-note"></p>
+      </div>
+
+      <button type="button" id="a11y-reset-progress" class="a11y-reset-btn" data-i18n="a11y.resetProgress">Reset Learning Progress</button>
+    </aside>
+
+    <!-- Vertical Scroll Journey Rail -->
+    <aside class="journey-rail" aria-label="Story progress">
+      <button type="button" class="journey-rail__item" data-target="hero" aria-current="true">
+        <span class="journey-rail__label" data-i18n="rail.hero">Hero Shield</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="explore">
+        <span class="journey-rail__label" data-i18n="rail.chapters">8 Chapters</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="chapter-phishing">
+        <span class="journey-rail__label" data-i18n="rail.phishing">01 · Phishing</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="chapter-upi">
+        <span class="journey-rail__label" data-i18n="rail.upi">02 · UPI &amp; QR</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="scam-lab">
+        <span class="journey-rail__label" data-i18n="rail.lab">Scam Lab</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="safety-guide">
+        <span class="journey-rail__label" data-i18n="rail.guide">Safety Guide</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="surakshanet">
+        <span class="journey-rail__label" data-i18n="rail.surakshanet">SurakshaNet</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="journey-rail__item" data-target="safety-promise">
+        <span class="journey-rail__label" data-i18n="rail.pledge">Protection Pledge</span>
+        <span class="journey-rail__dot" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <!-- Main Experience -->
+    <main id="main-content" class="story-main">
+      <!-- SECTION A: CINEMATIC HERO WITH GOOGLE FLOW VIDEO + CRYSTALLINE 3D SHIELD -->
+      <section id="hero" class="hero-section" data-section="hero" data-theme="dark" aria-labelledby="hero-heading">
+        <div id="hero-media" class="hero-media" data-media-wrap aria-hidden="true">
+          <img class="hero-media__poster" src="./media/hero-poster.jpg" alt="" loading="eager" />
+          <video
+            id="hero-bg-video"
+            class="hero-media__video"
+            data-bg-video
+            src="./media/hero-flow.mp4"
+            poster="./media/hero-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-container">
+          <div class="hero-content">
+            <div class="hero-brand-pill">
+              <span class="hero-brand-pill__dot" aria-hidden="true"></span>
+              <span id="hero-title-main">CYBERSHIELD</span>
+              <span id="hero-title-accent" class="hero-brand-pill__accent">360</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-headline">
+              <span id="hero-tagline">Your Digital World. Your Shield.</span>
+            </h1>
+
+            <p id="hero-supporting" class="hero-supporting">
+              Understand digital threats. Recognize fraud. Stay protected.
+            </p>
+
+            <div class="cta-row">
+              <button type="button" id="hero-primary-cta" class="btn btn--primary" data-nav-target="explore">
+                Explore Cyber Threats
+              </button>
+              <button type="button" id="hero-secondary-cta" class="btn btn--hero-secondary" data-nav-target="scam-lab">
+                Enter Scam Lab
+              </button>
+            </div>
+
+            <div id="hero-pillars" class="hero-pillars"></div>
+          </div>
+
+          <div class="hero-visual-spacer" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- SECTION B: CLEAN ENTERPRISE CURRICULUM HUB (WITH FULL-BLEED BACKGROUND MOTION) -->
+      <section id="explore" class="enterprise-section enterprise-section--white has-bg-motion" data-section="explore" data-theme="light" aria-labelledby="explore-heading">
+        <div class="chapter-band__bg chapter-band__bg--light" data-media-wrap aria-hidden="true">
+          <img class="chapter-band__bg-poster" src="./media/guide-horizon-ref.jpg" alt="" loading="lazy" />
+          <video
+            class="chapter-band__bg-video"
+            data-bg-video
+            src="./media/cyber-scene.mp4"
+            poster="./media/guide-horizon-ref.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <div class="chapter-band__bg-overlay"></div>
+        </div>
+        <div id="explore-content" class="enterprise-shell enterprise-shell--above"></div>
+      </section>
+
+      <!-- SECTION C: ALL 8 EDUCATIONAL CHAPTERS (ALTERNATING DARK VIDEO/3D & LIGHT ENTERPRISE) -->
+      <div id="chapters-host"></div>
+
+      <!-- SECTION D: SCAM LAB INVESTIGATION WORKSPACE -->
+      <section id="scam-lab" class="chapter-band chapter-band--dark scam-lab-band" data-section="scam-lab" data-theme="dark" aria-labelledby="scam-lab-heading">
+        <div class="chapter-band__bg" aria-hidden="true">
+          <img class="chapter-band__bg-poster" src="./media/ch5-otp-ref.jpg" alt="" loading="lazy" />
+          <div class="chapter-band__bg-overlay chapter-band__bg-overlay--lab"></div>
+        </div>
+
+        <div class="enterprise-shell scam-lab-shell">
+          <div class="scam-lab-header reveal-target">
+            <span class="eyebrow" data-i18n="lab.eyebrow">INTERACTIVE INVESTIGATION WORKSPACE</span>
+            <h2 id="scam-lab-heading" class="section-heading" data-i18n="lab.heading">Scam Lab — Inspect Before You Trust</h2>
+            <p class="section-body" data-i18n="lab.intro">
+              Examine realistic messages, links, and payment requests. Identify warning cues before deciding whether a message is Safe, Suspicious, or Fraudulent.
+            </p>
+          </div>
+          <div id="scam-lab-widget" class="reveal-target"></div>
+        </div>
+      </section>
+
+      <!-- SECTION E: DIGITAL SAFETY GUIDE -->
+      <section id="safety-guide" class="enterprise-section enterprise-section--white" data-section="safety-guide" data-theme="light" aria-labelledby="safety-guide-heading">
+        <div id="safety-guide-content" class="enterprise-shell reveal-target"></div>
+      </section>
+
+      <!-- SECTION F: FEATURED RESOURCE — SURAKSHANET (SOPHISTICATED COOL SLATE + CONNECTED 3D ILLUSTRATION) -->
+      <section id="surakshanet" class="surakshanet-section" data-section="surakshanet" data-theme="light" aria-labelledby="surakshanet-title">
+        <div class="enterprise-shell surakshanet-grid reveal-target">
+          <div class="surakshanet-copy">
+            <span id="suraksha-eyebrow" class="eyebrow">Featured Digital Safety Resource</span>
+            <h2 id="surakshanet-title" class="section-heading">Explore More. Stay Safer.</h2>
+            <h3 id="surakshanet-heading" class="surakshanet-subheading">
+              Meet SurakshaNet — Another Step Towards a Safer Digital India.
+            </h3>
+            <p id="suraksha-desc" class="section-body">
+              Discover another digital-safety awareness resource that helps people understand online risks and make safer decisions.
+            </p>
+            <div class="surakshanet-cta-row">
+              <a
+                id="suraksha-cta"
+                class="btn btn--primary"
+                href="https://surakshanet-2025.web.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore SurakshaNet →
+              </a>
+              <span class="surakshanet-url" data-i18n="suraksha.urlNote">Independent External Resource · surakshanet-2025.web.app</span>
+            </div>
+          </div>
+
+          <!-- Carefully designed connected digital protection visual (Midnight Indigo, Quantum Cobalt & Cyan) -->
+          <div class="surakshanet-visual" aria-hidden="true">
+            <svg viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg" class="surakshanet-svg">
+              <defs>
+                <linearGradient id="snShieldGrad" x1="160" y1="60" x2="300" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0F172A" />
+                  <stop offset="55%" stop-color="#1E3A8A" />
+                  <stop offset="100%" stop-color="#2563EB" />
+                </linearGradient>
+                <linearGradient id="snLineGrad" x1="40" y1="160" x2="420" y2="160" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.2" />
+                  <stop offset="50%" stop-color="#2563EB" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle concentric security grid -->
+              <circle cx="230" cy="160" r="128" stroke="#CBD5E1" stroke-dasharray="4 6" stroke-width="1.2" />
+              <circle cx="230" cy="160" r="92" stroke="#2563EB" stroke-opacity="0.24" stroke-width="1.5" />
+
+              <!-- Connected protection mesh links -->
+              <path d="M78 86L230 160L382 86" stroke="url(#snLineGrad)" stroke-width="2" />
+              <path d="M68 230L230 160L392 230" stroke="url(#snLineGrad)" stroke-width="2" />
+              <path d="M230 38V282" stroke="#06B6D4" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4" />
+
+              <!-- Satellite device & citizen protection nodes -->
+              <g>
+                <rect x="44" y="64" width="68" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                <circle cx="62" cy="86" r="6" fill="#2563EB" />
+                <rect x="75" y="80" width="24" height="4" rx="2" fill="#0F172A" />
+                <rect x="75" y="88" width="16" height="4" rx="2" fill="#64748B" />
+              </g>
+
+              <g>
+                <rect x="348" y="64" width="68" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                <circle cx="366" cy="86" r="6" fill="#06B6D4" />
+                <rect x="379" y="80" width="24" height="4" rx="2" fill="#0F172A" />
+                <rect x="379" y="88" width="18" height="4" rx="2" fill="#64748B" />
+              </g>
+
+              <g>
+                <rect x="34" y="208" width="76" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                <circle cx="52" cy="230" r="6" fill="#0F766E" />
+                <rect x="65" y="224" width="32" height="4" rx="2" fill="#0F172A" />
+                <rect x="65" y="232" width="20" height="4" rx="2" fill="#64748B" />
+              </g>
+
+              <g>
+                <rect x="350" y="208" width="76" height="44" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                <circle cx="368" cy="230" r="6" fill="#2563EB" />
+                <rect x="381" y="224" width="32" height="4" rx="2" fill="#0F172A" />
+                <rect x="381" y="232" width="22" height="4" rx="2" fill="#64748B" />
+              </g>
+
+              <!-- Central 3D Layered Shield Hub -->
+              <path
+                d="M230 74L296 100V160C296 208 267 244 230 258C193 244 164 208 164 160V100L230 74Z"
+                fill="url(#snShieldGrad)"
+                stroke="#06B6D4"
+                stroke-width="2.5"
+              />
+              <path
+                d="M230 92L280 112V158C280 197 258 226 230 238C202 226 180 197 180 158V112L230 92Z"
+                fill="#0F172A"
+                fill-opacity="0.65"
+                stroke="#38BDF8"
+                stroke-opacity="0.55"
+                stroke-width="1.5"
+              />
+              <path
+                d="M214 162L225 173L248 148"
+                stroke="#06B6D4"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION G: COMMUNITY AWARENESS -->
+      <section id="community" class="enterprise-section enterprise-section--white" data-section="community" data-theme="light" aria-labelledby="community-heading">
+        <div id="community-content" class="enterprise-shell reveal-target"></div>
+      </section>
+
+      <!-- SECTION H: CLOSING PROTECTION SANCTUARY -->
+      <section id="safety-promise" class="closing-section" data-section="safety-promise" data-theme="dark" aria-labelledby="sp-heading">
+        <div class="chapter-band__bg chapter-band__bg--dark" data-media-wrap aria-hidden="true">
+          <img class="chapter-band__bg-poster" src="./media/guide-horizon-ref.jpg" alt="" loading="lazy" />
+          <video
+            class="chapter-band__bg-video"
+            data-bg-video
+            src="./media/shield-environment.mp4"
+            poster="./media/guide-horizon-ref.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <div class="chapter-band__bg-overlay"></div>
+        </div>
+
+        <div class="enterprise-shell closing-shell">
+          <div class="closing-spacer" aria-hidden="true"></div>
+          <div class="closing-content reveal-target">
+            <span id="sp-eyebrow" class="eyebrow"></span>
+            <h2 id="sp-heading" class="section-heading closing-heading"></h2>
+            <p id="sp-supporting" class="section-body"></p>
+            <div id="sp-pillars" class="promise-pillars"></div>
+            <div class="cta-row">
+              <button type="button" id="sp-cta" class="btn btn--primary" data-nav-target="chapter-phishing">
+                Start Learning
+              </button>
+              <button type="button" id="sp-lab-cta" class="btn btn--hero-secondary" data-nav-target="scam-lab">
+                Enter Scam Lab
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span data-i18n="footer.left">CYBERSHIELD 360 · Cyber Safety &amp; Digital Fraud Awareness Platform</span>
+        <span><span data-i18n="footer.rightPrefix">Built with Vite, Vanilla JS, Three.js &amp; GSAP · Featured Resource:</span> <a class="footer-link" href="https://surakshanet-2025.web.app/" target="_blank" rel="noopener noreferrer" data-i18n="footer.surakshaName">SurakshaNet</a></span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+:root {
+  /* Cinematic Indigo + Clean Enterprise Palette */
+  --indigo-950: #0f172a;
+  --navy-900: #111827;
+  --white: #ffffff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+
+  --cobalt-600: #2563eb;
+  --cobalt-700: #1d4ed8;
+  --cyan-500: #06b6d4;
+  --teal-700: #0f766e;
+
+  --danger-600: #dc2626;
+  --warning-600: #d97706;
+  --success-700: #0f766e;
+
+  /* Semantic tokens */
+  --bg-page: var(--white);
+  --bg-surface: var(--slate-50);
+  --bg-dark: var(--indigo-950);
+  --text-dark: var(--indigo-950);
+  --text-body: var(--slate-700);
+  --text-muted: var(--slate-500);
+  --border-light: var(--slate-200);
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-scale: 1;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.16);
+
+  --header-height: 76px;
+  --container-max: 1280px;
+}
+
+:root[data-text-scale="large"] {
+  --text-scale: 1.14;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--indigo-950);
+  color: var(--text-dark);
+  overflow-x: clip;
+}
+
+:root[data-reduced-motion="true"] html,
+:root[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: calc(1rem * var(--text-scale));
+  line-height: 1.65;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt-600);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 250;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--cobalt-600);
+  color: var(--white);
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
