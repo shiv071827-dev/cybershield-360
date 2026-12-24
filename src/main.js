@@ -1,4 +1,5 @@
 import './styles/base.css';
+import './styles/themes.css';
 import './styles/layout.css';
 import './styles/responsive.css';
 import './styles/motion.css';
@@ -34,11 +35,20 @@ import { initProgressIndicator } from './components/progress-indicator.js';
 import { initChapterContent } from './components/chapter-content.js';
 import { initScamLab } from './components/scam-lab.js';
 import { initAccessibilityControls } from './components/accessibility-controls.js';
+import { initUiSoundControls } from './components/ui-sound-controls.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function bootstrap() {
   let state = loadProgressState();
+
+  const savedTheme = localStorage.getItem('cs_theme') || state.themeMode || 'light';
+  const initialTheme = savedTheme === 'dark' ? 'dark' : 'light';
+  state.themeMode = initialTheme;
+  document.documentElement.setAttribute('data-theme', initialTheme);
+  document.documentElement.setAttribute('data-mode', state.audienceMode || 'student');
+  document.documentElement.setAttribute('data-theme-mode', initialTheme);
+  initUiSoundControls();
 
   let effectiveQuality = state.quality || detectRecommendedQuality();
   let effectiveReducedMotion = Boolean(state.reducedMotion);
@@ -86,6 +96,7 @@ function bootstrap() {
     getReducedMotion: () => effectiveReducedMotion,
     onAudienceModeChange(nextMode) {
       state.audienceMode = nextMode;
+      document.documentElement.setAttribute('data-mode', nextMode);
       saveProgressState(state);
       chapterUI.rerenderForMode();
       mediaController?.refresh();
@@ -132,6 +143,10 @@ function bootstrap() {
     effectiveReducedMotion,
     onThemeModeChange(nextTheme) {
       state.themeMode = nextTheme;
+      const theme = nextTheme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme-mode', theme);
+      localStorage.setItem('cs_theme', theme);
       saveProgressState(state);
       applyAccessibilityAttributes({
         reducedMotion: effectiveReducedMotion,
