@@ -5,6 +5,8 @@
  * fallback, reduced-motion pause, and save-data / 2G network awareness.
  */
 
+const BASE_URL = String(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+
 export function initHeroVideo({ getReducedMotion }) {
   const video = document.getElementById('hero-bg-video');
   const heroMedia = document.getElementById('hero-media');
@@ -39,7 +41,7 @@ export function initHeroVideo({ getReducedMotion }) {
 
     heroMedia.classList.remove('is-poster-only');
     if (!video.getAttribute('src')) {
-      video.setAttribute('src', './media/hero-flow.mp4');
+      video.setAttribute('src', `${BASE_URL}media/hero-flow.mp4`);
       video.load();
     }
     const playPromise = video.play();

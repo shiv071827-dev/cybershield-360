@@ -8,6 +8,12 @@
       name="description"
       content="CYBERSHIELD 360 is an interactive cyber safety and digital fraud awareness platform helping students, families, and senior citizens recognize digital threats."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="a11y.skipLink">Skip to main content</a>
@@ -59,7 +65,7 @@
           </span>
           <span class="brand-mark__text">
             <span class="brand-mark__title"><span data-i18n="brand.title">CYBERSHIELD</span> <span class="brand-mark__accent" data-i18n="brand.accent">360</span></span>
-            <span class="brand-mark__credit" data-i18n="brand.credit">Developed by ShivaShankarTC, PrajwalRaj, Preetham, PrajwalM</span>
+            <span class="brand-mark__credit" data-i18n="brand.credit">Developed by Shivashankar, Preetham, Prajwal Raj, Prajwal M</span>
           </span>
         </a>
 
@@ -76,17 +82,6 @@
         <div class="header-actions">
           <button
             type="button"
-            id="sound-toggle-btn"
-            class="icon-btn"
-            aria-pressed="false"
-            aria-label="Unmute background video sound"
-          >
-            <span data-sound-icon aria-hidden="true">🔇</span>
-            <span class="icon-btn__text" data-sound-label>Sound Off</span>
-          </button>
-
-          <button
-            type="button"
             id="a11y-trigger"
             class="icon-btn"
             aria-expanded="false"
@@ -95,6 +90,32 @@
           >
             <span aria-hidden="true">⚙</span>
             <span class="icon-btn__text" data-i18n="nav.accessibility">Accessibility</span>
+          </button>
+
+          <button
+            type="button"
+            id="lisa-header-trigger"
+            class="icon-btn icon-btn--lisa"
+            aria-expanded="false"
+            aria-controls="lisa-drawer"
+            aria-label="Open LISA cyber-safety companion"
+          >
+            <span class="lisa-orb-dot" aria-hidden="true"></span>
+            <span class="icon-btn__text" data-lisa-trigger-label>LISA</span>
+          </button>
+
+          <button
+            type="button"
+            id="account-trigger"
+            class="icon-btn icon-btn--account"
+            aria-expanded="false"
+            aria-controls="account-modal"
+            aria-label="Open account sign in and registration"
+          >
+            <span class="account-status-dot" data-account-dot hidden aria-hidden="true"></span>
+            <span aria-hidden="true">👤</span>
+            <span class="icon-btn__text" data-account-label>Account</span>
+            <span class="account-sync-pill" data-account-sync hidden></span>
           </button>
 
           <button
@@ -121,13 +142,6 @@
       <div class="a11y-group">
         <span class="a11y-group__label" data-i18n="a11y.themeLabel">Theme Mode</span>
         <div id="a11y-theme-options" class="segmented-control segmented-control--two" role="group" aria-label="Theme mode"></div>
-      </div>
-
-      <div class="a11y-group">
-        <button type="button" id="a11y-sound-toggle" class="a11y-toggle-row" aria-pressed="false">
-          <span data-i18n="a11y.soundLabel">Background Media Sound</span>
-          <strong data-toggle-state>Off</strong>
-        </button>
       </div>
 
       <div class="a11y-group">
@@ -163,7 +177,192 @@
       </div>
 
       <button type="button" id="a11y-reset-progress" class="a11y-reset-btn" data-i18n="a11y.resetProgress">Reset Learning Progress</button>
+      <button type="button" id="a11y-reset-lisa-memory" class="a11y-reset-btn" data-i18n="a11y.resetLisaMemory" style="margin-top:8px;">Reset Memory (Lisa)</button>
     </aside>
+
+    <!-- Account Sign In / Create Account Modal -->
+    <div
+      id="account-modal"
+      class="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="account-modal-title"
+      aria-describedby="account-modal-subtitle"
+      hidden
+    >
+      <div id="account-modal-backdrop" class="auth-modal__backdrop"></div>
+      <div class="auth-modal__dialog">
+        <div class="auth-modal__header">
+          <div>
+            <h2 id="account-modal-title" class="auth-modal__title">Sign In to CYBERSHIELD 360</h2>
+            <p id="account-modal-subtitle" class="auth-modal__subtitle">
+              Optional account for upcoming cloud features. Guest access stays fully available.
+            </p>
+          </div>
+          <button type="button" id="account-modal-close" class="a11y-close-btn" aria-label="Close">✕</button>
+        </div>
+        <div id="account-modal-body" class="auth-modal__body"></div>
+      </div>
+    </div>
+
+    <!-- LISA Floating Launcher & Smoked-Glass Companion Drawer -->
+    <button
+      type="button"
+      id="lisa-fab"
+      class="lisa-fab"
+      aria-expanded="false"
+      aria-controls="lisa-drawer"
+      aria-label="Ask LISA cyber-safety companion"
+    >
+      <span class="lisa-fab__mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55" />
+          <path d="M9.2 6.8H11.5V15.3H16.2V17.4H9.2V6.8Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="lisa-fab__label" data-lisa-fab-label>Ask LISA</span>
+    </button>
+
+    <div
+      id="lisa-drawer"
+      class="lisa-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lisa-drawer-title"
+      aria-describedby="lisa-privacy-notice"
+      data-lisa-mode="text"
+      hidden
+    >
+      <div id="lisa-drawer-backdrop" class="lisa-drawer__backdrop"></div>
+      <div class="lisa-drawer__ambient" aria-hidden="true"></div>
+      <section class="lisa-drawer__panel" aria-label="LISA Full-Screen AI Companion">
+        <header class="lisa-drawer__header">
+          <div class="lisa-identity">
+            <span class="lisa-identity__mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="12" stroke="#06b6d4" stroke-width="1.5" stroke-opacity="0.7" />
+                <circle cx="14" cy="14" r="8.5" fill="rgba(6, 182, 212, 0.16)" stroke="#14b8a6" stroke-width="1.2" />
+                <path d="M10.8 8.2H13.3V17.6H18.4V19.9H10.8V8.2Z" fill="#f8fafc" />
+              </svg>
+            </span>
+            <div>
+              <h2 id="lisa-drawer-title" class="lisa-drawer__title">LISA</h2>
+              <p id="lisa-drawer-subtitle" class="lisa-drawer__subtitle">Cyber-Safety Companion</p>
+            </div>
+          </div>
+
+          <div class="lisa-mode-bar" role="tablist" aria-label="LISA conversation mode">
+            <button
+              type="button"
+              id="lisa-mode-text-btn"
+              class="lisa-mode-tab"
+              role="tab"
+              aria-selected="true"
+              aria-controls="lisa-conversation-pane"
+            >
+              Text Chat
+            </button>
+            <button
+              type="button"
+              id="lisa-mode-voice-btn"
+              class="lisa-mode-tab"
+              role="tab"
+              aria-selected="false"
+              aria-controls="lisa-voice-studio"
+            >
+              Live Voice
+            </button>
+          </div>
+
+          <div class="lisa-drawer__controls">
+            <div id="lisa-audience-bar" class="lisa-audience-bar" role="group" aria-label="Audience mode"></div>
+            <div id="lisa-lang-bar" class="lisa-lang-bar" role="group" aria-label="Chat language"></div>
+            <button type="button" id="lisa-clear-btn" class="lisa-header-btn">Clear</button>
+            <button type="button" id="lisa-close-btn" class="lisa-close-btn" aria-label="Close LISA companion">
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="lisa-workspace">
+          <!-- Slim Educational Cyber-Safety Quick-Topics Rail -->
+          <aside class="lisa-topic-rail" aria-label="Cyber-safety learning topics">
+            <div id="lisa-topic-list" class="lisa-topic-list"></div>
+          </aside>
+
+          <!-- Still Human LISA Portrait + Real-Time Lip-Sync Stage (with SVG fallback) -->
+          <div id="lisa-avatar-panel" class="lisa-avatar-panel" data-phase="idle">
+            <div id="lisa-portrait-stage" class="lisa-portrait-stage"></div>
+
+            <div id="lisa-avatar-fallback" class="lisa-avatar-fallback" data-phase="idle" hidden aria-hidden="true">
+              <svg viewBox="0 0 260 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="lisa-svg-avatar">
+                <defs>
+                  <radialGradient id="lisaHaloGrad" cx="50%" cy="46%" r="50%">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34" />
+                    <stop offset="55%" stop-color="#0f766e" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="lisaBustGrad" x1="130" y1="62" x2="130" y2="250" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92" />
+                    <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <circle cx="130" cy="142" r="118" fill="url(#lisaHaloGrad)" />
+                <circle cx="130" cy="142" r="102" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.4" stroke-dasharray="6 6" />
+                <circle cx="130" cy="142" r="88" stroke="#14b8a6" stroke-opacity="0.28" stroke-width="1.2" />
+                <!-- Sculpted holographic female-inspired bust silhouette -->
+                <path d="M58 242C66 200 94 186 130 186C166 186 194 200 202 242H58Z" fill="#0f172a" fill-opacity="0.88" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="1.6" />
+                <path d="M130 198L140 212L130 226L120 212L130 198Z" fill="#2dd4bf" fill-opacity="0.85" />
+                <path d="M84 128C84 90 103 68 130 68C157 68 176 90 176 128C176 154 159 175 130 175C101 175 84 154 84 128Z" fill="url(#lisaBustGrad)" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.6" />
+                <!-- Friendly headset arc & glowing eyes + calm smile -->
+                <path d="M80 120C80 86 102 64 130 64C158 64 180 86 180 120" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+                <rect x="72" y="109" width="11" height="24" rx="5.5" fill="#0e7490" stroke="#67e8f9" stroke-width="1.4" />
+                <rect x="177" y="109" width="11" height="24" rx="5.5" fill="#0e7490" stroke="#67e8f9" stroke-width="1.4" />
+                <ellipse cx="114" cy="121" rx="5.5" ry="7" fill="#67e8f9" />
+                <ellipse cx="146" cy="121" rx="5.5" ry="7" fill="#67e8f9" />
+                <path d="M117 146C124 152 136 152 143 146" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" />
+                <ellipse cx="130" cy="248" rx="84" ry="11" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="lisa-avatar-hud">
+              <div class="lisa-avatar-hud__badges">
+                <span id="lisa-stage-conn-badge" class="lisa-conn-badge" data-tone="ready">Ready</span>
+                <span id="lisa-stage-phase-pill" class="lisa-phase-pill" data-phase="idle">Idle</span>
+              </div>
+              <p id="lisa-stage-hint" class="lisa-avatar-hud__hint"></p>
+              <div class="lisa-stage-wave" aria-hidden="true">
+                <div id="lisa-stage-wave-fill" class="lisa-stage-wave__fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Conversation & Live Voice Control Column -->
+          <div id="lisa-conversation-pane" class="lisa-conversation-pane">
+            <p id="lisa-privacy-notice" class="lisa-privacy-notice"></p>
+            <div id="lisa-clear-confirm" class="lisa-clear-confirm" role="alertdialog" aria-label="Confirm clearing conversation" hidden></div>
+            <div id="lisa-status-banner" class="lisa-status-banner" role="alert" hidden></div>
+
+            <section id="lisa-voice-studio" class="lisa-voice-studio" aria-label="LISA Live Voice conversation" hidden></section>
+
+            <div id="lisa-message-log" class="lisa-message-log" role="log" aria-live="polite"></div>
+
+            <form id="lisa-chat-form" class="lisa-composer">
+              <label class="sr-only" for="lisa-chat-input">Ask LISA a cyber-safety question</label>
+              <textarea
+                id="lisa-chat-input"
+                class="lisa-composer__input"
+                rows="2"
+                maxlength="1200"
+                placeholder="Ask LISA about a link, call, UPI request, or scam…"
+              ></textarea>
+              <button type="submit" id="lisa-send-btn" class="btn btn--primary lisa-composer__send">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- Vertical Scroll Journey Rail -->
     <aside class="journey-rail" aria-label="Story progress">
@@ -206,13 +405,13 @@
       <!-- SECTION A: CINEMATIC HERO WITH GOOGLE FLOW VIDEO + CRYSTALLINE 3D SHIELD -->
       <section id="hero" class="hero-section" data-section="hero" data-theme="dark" aria-labelledby="hero-heading">
         <div id="hero-media" class="hero-media" data-media-wrap aria-hidden="true">
-          <img class="hero-media__poster" src="./media/hero-poster.jpg" alt="" loading="eager" />
+          <img class="hero-media__poster" src="/media/hero-poster.jpg" alt="" loading="eager" />
           <video
             id="hero-bg-video"
             class="hero-media__video"
             data-bg-video
-            src="./media/hero-flow.mp4"
-            poster="./media/hero-poster.jpg"
+            src="/media/hero-flow.mp4"
+            poster="/media/hero-poster.jpg"
             autoplay
             muted
             loop
@@ -257,12 +456,12 @@
       <!-- SECTION B: CLEAN ENTERPRISE CURRICULUM HUB (WITH FULL-BLEED BACKGROUND MOTION) -->
       <section id="explore" class="enterprise-section enterprise-section--white has-bg-motion" data-section="explore" data-theme="light" aria-labelledby="explore-heading">
         <div class="chapter-band__bg chapter-band__bg--light" data-media-wrap aria-hidden="true">
-          <img class="chapter-band__bg-poster" src="./media/guide-horizon-ref.jpg" alt="" loading="lazy" />
+          <img class="chapter-band__bg-poster" src="/media/guide-horizon-ref.jpg" alt="" loading="lazy" />
           <video
             class="chapter-band__bg-video"
             data-bg-video
-            src="./media/cyber-scene.mp4"
-            poster="./media/guide-horizon-ref.jpg"
+            src="/media/cyber-scene.mp4"
+            poster="/media/guide-horizon-ref.jpg"
             autoplay
             muted
             loop
@@ -280,7 +479,7 @@
       <!-- SECTION D: SCAM LAB INVESTIGATION WORKSPACE -->
       <section id="scam-lab" class="chapter-band chapter-band--dark scam-lab-band" data-section="scam-lab" data-theme="dark" aria-labelledby="scam-lab-heading">
         <div class="chapter-band__bg" aria-hidden="true">
-          <img class="chapter-band__bg-poster" src="./media/ch5-otp-ref.jpg" alt="" loading="lazy" />
+          <img class="chapter-band__bg-poster" src="/media/ch5-otp-ref.jpg" alt="" loading="lazy" />
           <div class="chapter-band__bg-overlay chapter-band__bg-overlay--lab"></div>
         </div>
 
@@ -416,12 +615,12 @@
       <!-- SECTION H: CLOSING PROTECTION SANCTUARY -->
       <section id="safety-promise" class="closing-section" data-section="safety-promise" data-theme="dark" aria-labelledby="sp-heading">
         <div class="chapter-band__bg chapter-band__bg--dark" data-media-wrap aria-hidden="true">
-          <img class="chapter-band__bg-poster" src="./media/guide-horizon-ref.jpg" alt="" loading="lazy" />
+          <img class="chapter-band__bg-poster" src="/media/guide-horizon-ref.jpg" alt="" loading="lazy" />
           <video
             class="chapter-band__bg-video"
             data-bg-video
-            src="./media/shield-environment.mp4"
-            poster="./media/guide-horizon-ref.jpg"
+            src="/media/shield-environment.mp4"
+            poster="/media/guide-horizon-ref.jpg"
             autoplay
             muted
             loop

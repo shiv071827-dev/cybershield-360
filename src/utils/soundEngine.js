@@ -67,6 +67,32 @@
     this.playTone(587, 0.18, 'triangle', 0.1, 0);
     this.playTone(587, 0.22, 'triangle', 0.1, 0.22);
   }
+
+  // Scam Lab verdict synthesized Web Audio feedback sounds
+  scamLabSafe() {
+    this.playTone(523.25, 0.15, 'sine', 0.08, 0);
+    this.playTone(659.25, 0.22, 'sine', 0.08, 0.09);
+  }
+
+  scamLabSuspicious() {
+    this.playTone(440, 0.09, 'triangle', 0.07, 0);
+    this.playTone(440, 0.11, 'triangle', 0.07, 0.12);
+  }
+
+  scamLabFraudulent() {
+    this.playTone(330, 0.08, 'sawtooth', 0.055, 0);
+    this.playTone(247, 0.16, 'triangle', 0.08, 0.07);
+  }
+
+  playScamLabVerdict(verdict) {
+    if (verdict === 'safe') {
+      this.scamLabSafe();
+    } else if (verdict === 'suspicious') {
+      this.scamLabSuspicious();
+    } else if (verdict === 'fraudulent') {
+      this.scamLabFraudulent();
+    }
+  }
 }
 
 export const soundEngine = new SoundEngine();

@@ -4,6 +4,8 @@
  * Decoupled from Three.js rendering and UI components.
  */
 
+const BASE_URL = String(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+
 export const HERO_CONTENT = {
   id: 'hero',
   eyebrow: 'CYBERSHIELD 360',
@@ -47,8 +49,8 @@ export const EXPLORE_HUB_CONTENT = {
   heading: 'Eight Digital Threats Every Citizen Should Recognize',
   intro:
     'Cyber fraud rarely relies on breaking into your phone—it relies on tricking you into clicking, paying, or sharing a code under pressure. Choose your reading perspective and explore each chapter.',
-  bgVideo: './media/cyber-scene.mp4',
-  bgPoster: './media/guide-horizon-ref.jpg',
+  bgVideo: `${BASE_URL}media/cyber-scene.mp4`,
+  bgPoster: `${BASE_URL}media/guide-horizon-ref.jpg`,
 };
 
 export const CHAPTERS = [
@@ -85,8 +87,8 @@ export const CHAPTERS = [
     ],
     safetyTip: 'Never open unexpected links without independently verifying the sender and destination.',
     media: {
-      video: './media/ch1-phishing.mp4',
-      poster: './media/ch1-phishing-ref.jpg',
+      video: `${BASE_URL}media/ch1-phishing.mp4`,
+      poster: `${BASE_URL}media/ch1-phishing-ref.jpg`,
       alt: 'Smartphone receiving a suspicious phishing link notification',
       has3D: true,
     },
@@ -124,8 +126,8 @@ export const CHAPTERS = [
     ],
     safetyTip: 'Receiving money does not require entering your UPI PIN.',
     media: {
-      video: './media/ch2-upi-payment.mp4',
-      poster: './media/ch2-upi-ref.jpg',
+      video: `${BASE_URL}media/ch2-upi-payment.mp4`,
+      poster: `${BASE_URL}media/ch2-upi-ref.jpg`,
       alt: 'Smartphone payment verification contrasting receive versus send',
       has3D: true,
     },
@@ -162,8 +164,8 @@ export const CHAPTERS = [
     ],
     safetyTip: 'Official customer care never needs remote access to your phone or your OTP.',
     media: {
-      video: './media/ch3-customer-care.mp4',
-      poster: './media/ch3-care-ref.jpg',
+      video: `${BASE_URL}media/ch3-customer-care.mp4`,
+      poster: `${BASE_URL}media/ch3-care-ref.jpg`,
       alt: 'Smartphone receiving a spoofed customer support call',
       has3D: false,
     },
@@ -200,10 +202,10 @@ export const CHAPTERS = [
     ],
     safetyTip: 'If an offer says "You are hired—just pay a fee," walk away immediately.',
     media: {
-      video: './media/ch4-job-scholarship.mp4',
-      poster: './media/ch4-trap-ref.jpg',
+      video: `${BASE_URL}media/ch4-job-scholarship.mp4`,
+      poster: `${BASE_URL}media/ch4-trap-ref.jpg`,
       alt: 'Deceptive job offer puzzle bait above a hidden trap',
-      secondaryImage: './media/ch4-job-ref.jpg',
+      secondaryImage: `${BASE_URL}media/ch4-job-ref.jpg`,
       has3D: false,
     },
   },
@@ -239,8 +241,8 @@ export const CHAPTERS = [
     ],
     safetyTip: 'No bank, government office, or courier ever asks for your OTP or remote screen control.',
     media: {
-      video: './media/cyber-scene.mp4',
-      poster: './media/ch5-otp-ref.jpg',
+      video: `${BASE_URL}media/cyber-scene.mp4`,
+      poster: `${BASE_URL}media/ch5-otp-ref.jpg`,
       alt: 'Protected digital security monitoring interface',
       has3D: false,
     },
@@ -277,7 +279,7 @@ export const CHAPTERS = [
     ],
     safetyTip: 'Always verify emergency money requests with a direct phone call to the saved number.',
     media: {
-      image: './media/ch6-impersonation-ref.jpg',
+      image: `${BASE_URL}media/ch6-impersonation-ref.jpg`,
       alt: 'Anonymous attacker holding a smartphone behind binary code',
       has3D: false,
     },
@@ -314,7 +316,7 @@ export const CHAPTERS = [
     ],
     safetyTip: 'If returns sound guaranteed and effortless, the profit chart is staged.',
     media: {
-      image: './media/ch7-investment-ref.jpg',
+      image: `${BASE_URL}media/ch7-investment-ref.jpg`,
       alt: 'Shattered glass cylinder of coins surrounded by crashing red stock charts',
       has3D: false,
     },
@@ -351,8 +353,8 @@ export const CHAPTERS = [
     ],
     safetyTip: 'A familiar voice on a call is no longer proof—verify calmly through a second channel.',
     media: {
-      image: './media/ch8-ai-ref.jpg',
-      secondaryImage: './media/ch8-wireframe-ref.jpg',
+      image: `${BASE_URL}media/ch8-ai-ref.jpg`,
+      secondaryImage: `${BASE_URL}media/ch8-wireframe-ref.jpg`,
       alt: 'Half-human half-wireframe face with synthetic voice waveform',
       has3D: false,
     },
@@ -365,7 +367,7 @@ export const SAFETY_GUIDE_CONTENT = {
   heading: 'What To Do When Something Feels Wrong',
   intro:
     'Whether you only noticed a suspicious message or already shared sensitive details, acting calmly in the first few minutes protects your accounts.',
-  image: './media/guide-horizon-ref.jpg',
+  image: `${BASE_URL}media/guide-horizon-ref.jpg`,
   steps: [
     {
       number: '01',
@@ -392,6 +394,7 @@ export const SAFETY_GUIDE_CONTENT = {
     {
       title: 'National Cyber Crime Helpline (India)',
       value: 'Dial 1930',
+      href: 'tel:1930',
       detail: '24×7 toll-free reporting for financial cyber fraud.',
     },
     {
@@ -441,7 +444,7 @@ export const SAFETY_PROMISE_CONTENT = {
   supporting: 'Learn to recognize threats. Make safer decisions. Help protect others.',
   cta: 'Start Learning',
   secondaryCta: 'Enter Scam Lab',
-  bgVideo: './media/shield-environment.mp4',
+  bgVideo: `${BASE_URL}media/shield-environment.mp4`,
   pillars: [
     { title: 'Pause', detail: 'Resist urgent pressure from callers or links.' },
     { title: 'Verify', detail: 'Confirm senders and payment direction independently.' },

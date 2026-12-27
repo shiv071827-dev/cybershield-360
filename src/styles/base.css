@@ -28,8 +28,9 @@
   --text-muted: var(--slate-500);
   --border-light: var(--slate-200);
 
-  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-scale: 1;
   --radius-sm: 10px;

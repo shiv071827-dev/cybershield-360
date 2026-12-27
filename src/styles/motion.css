@@ -12,6 +12,40 @@
   transform: translateY(0);
 }
 
+/* Smooth Modal & Card Motion Polish */
+@keyframes csModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.auth-modal:not([hidden]) .auth-modal__dialog,
+.cs-lisa-studio:not([hidden]) .cs-lisa-hero-card,
+.cs-lisa-panic-card {
+  animation: csModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.curriculum-item,
+.lab-inspector-card,
+.cs-lisa-glass-card,
+.cs-lisa-scam-card,
+.cs-lisa-quiz-card,
+.cs-lisa-source-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.curriculum-item:hover,
+.cs-lisa-source-card:hover {
+  transform: translateY(-2px);
+}
+
 .scroll-cue {
   display: inline-flex;
   align-items: center;

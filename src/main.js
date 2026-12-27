@@ -1,4 +1,4 @@
-import './styles/base.css';
+﻿import './styles/base.css';
 import './styles/themes.css';
 import './styles/layout.css';
 import './styles/responsive.css';
@@ -13,6 +13,7 @@ import {
   saveProgressState,
   resetProgressState,
 } from './utils/storage.js';
+import { createProgressSyncController } from './utils/progress-sync.js';
 import {
   detectRecommendedQuality,
   isWebGLAvailable,
@@ -22,11 +23,7 @@ import {
   watchSystemReducedMotion,
   applyAccessibilityAttributes,
 } from './utils/accessibility.js';
-import {
-  playFeedbackTone,
-  setActiveAudioSection,
-  setAmbientSoundEnabled,
-} from './utils/sound.js';
+import { soundEngine } from './utils/soundEngine.js';
 import { SceneManager } from './three/scene-manager.js';
 import { SECTION_WAYPOINTS } from './three/camera-controller.js';
 import { initNavigation } from './components/navigation.js';
@@ -36,6 +33,9 @@ import { initChapterContent } from './components/chapter-content.js';
 import { initScamLab } from './components/scam-lab.js';
 import { initAccessibilityControls } from './components/accessibility-controls.js';
 import { initUiSoundControls } from './components/ui-sound-controls.js';
+import { initAuthModal } from './components/auth-modal.js';
+import { initLisaVoiceAgent } from './voice-agent/lisa-studio.js';
+import { resetLisaMemory, saveLisaMemory } from './voice-agent/lisaMemory.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,6 +90,14 @@ function bootstrap() {
   progressRail.syncCompletedChapters(state.completedChapters);
 
   let mediaController = null;
+  let authModal = null;
+  let lisaChat = null;
+
+  const progressSync = createProgressSyncController({
+    onStatusChange(syncInfo) {
+      authModal?.setSyncState(syncInfo);
+    },
+  });
 
   const chapterUI = initChapterContent({
     state,
@@ -98,9 +106,11 @@ function bootstrap() {
       state.audienceMode = nextMode;
       document.documentElement.setAttribute('data-mode', nextMode);
       saveProgressState(state);
+      progressSync.syncPreferences(state);
       chapterUI.rerenderForMode();
       mediaController?.refresh();
       observeRevealTargets();
+      lisaChat?.syncContext();
       ScrollTrigger.refresh();
     },
     onToggleChapterComplete(chapterId) {
@@ -109,9 +119,16 @@ function bootstrap() {
         ? state.completedChapters.filter((id) => id !== chapterId)
         : [...state.completedChapters, chapterId];
       saveProgressState(state);
+      saveLisaMemory({ completedChapters: state.completedChapters });
+      lisaChat?.syncContext();
+      progressSync.syncProgress(state);
       progressRail.syncCompletedChapters(state.completedChapters);
-      playFeedbackTone(exists ? 'neutral' : 'correct', state.soundEnabled);
+      if (!exists) soundEngine.alertPop();
+      else soundEngine.click();
       return !exists;
+    },
+    onExplainChapterWithLisa(chapterInfo) {
+      lisaChat?.explainChapter(chapterInfo);
     },
   });
 
@@ -131,6 +148,7 @@ function bootstrap() {
       }
       state.labAnswers = nextAnswers;
       saveProgressState(state);
+      progressSync.syncProgress(state);
     },
     onDiagnosticStateChange(diagnosticState) {
       sceneManager?.setScamLabDiagnosticState(diagnosticState);
@@ -148,6 +166,7 @@ function bootstrap() {
       document.documentElement.setAttribute('data-theme-mode', theme);
       localStorage.setItem('cs_theme', theme);
       saveProgressState(state);
+      progressSync.syncPreferences(state);
       applyAccessibilityAttributes({
         reducedMotion: effectiveReducedMotion,
         largeText: state.largeText,
@@ -155,22 +174,18 @@ function bootstrap() {
         themeMode: state.themeMode,
       });
     },
-    onSoundChange(nextSound) {
-      state.soundEnabled = Boolean(nextSound);
-      saveProgressState(state);
-      mediaController.syncAll();
-      setAmbientSoundEnabled(state.soundEnabled);
-    },
     onQualityChange(nextQuality) {
       effectiveQuality = nextQuality;
       state.quality = nextQuality;
       saveProgressState(state);
+      progressSync.syncPreferences(state);
       sceneManager?.setQuality(nextQuality);
     },
     onReducedMotionChange(nextReduced) {
       effectiveReducedMotion = nextReduced;
       state.reducedMotion = nextReduced;
       saveProgressState(state);
+      progressSync.syncPreferences(state);
       applyAccessibilityAttributes({
         reducedMotion: effectiveReducedMotion,
         largeText: state.largeText,
@@ -179,11 +194,11 @@ function bootstrap() {
       });
       sceneManager?.setReducedMotion(effectiveReducedMotion);
       mediaController.syncAll();
-      setAmbientSoundEnabled(state.soundEnabled);
     },
     onLargeTextChange(nextLarge) {
       state.largeText = nextLarge;
       saveProgressState(state);
+      progressSync.syncPreferences(state);
       applyAccessibilityAttributes({
         reducedMotion: effectiveReducedMotion,
         largeText: state.largeText,
@@ -195,6 +210,7 @@ function bootstrap() {
     onLanguageChange(nextLang) {
       state.language = nextLang;
       saveProgressState(state);
+      progressSync.syncPreferences(state);
       applyAccessibilityAttributes({
         reducedMotion: effectiveReducedMotion,
         largeText: state.largeText,
@@ -206,12 +222,14 @@ function bootstrap() {
       mediaController?.refresh();
       observeRevealTargets();
       scamLab?.rerender();
+      authModal?.syncLanguage();
+      lisaChat?.syncContext();
       ScrollTrigger.refresh();
     },
     onResetProgress() {
-      state = resetProgressState();
+      Object.assign(state, resetProgressState());
       effectiveQuality = detectRecommendedQuality();
-      effectiveReducedMotion = getSystemReducedMotion();
+      effectiveReducedMotion = Boolean(state.reducedMotion);
       applyAccessibilityAttributes({
         reducedMotion: effectiveReducedMotion,
         largeText: state.largeText,
@@ -222,6 +240,7 @@ function bootstrap() {
       sceneManager?.setReducedMotion(effectiveReducedMotion);
       mediaController.syncAll();
       progressRail.syncCompletedChapters(state.completedChapters);
+      nav.updateLanguage(state.language);
       chapterUI.rerenderForMode();
       chapterUI.syncLanguage();
       mediaController.refresh();
@@ -235,6 +254,127 @@ function bootstrap() {
         themeMode: state.themeMode,
         soundEnabled: state.soundEnabled,
       });
+      authModal?.syncLanguage();
+      lisaChat?.syncContext();
+      ScrollTrigger.refresh();
+      progressSync.syncReset(state);
+    },
+    onResetLisaMemory() {
+      resetLisaMemory();
+      lisaChat?.syncContext();
+    },
+  });
+
+  function applyCloudMergedState(mergedState) {
+    Object.assign(state, mergedState);
+    saveProgressState(state);
+
+    effectiveQuality = state.quality || detectRecommendedQuality();
+    effectiveReducedMotion = Boolean(state.reducedMotion);
+
+    applyAccessibilityAttributes({
+      reducedMotion: effectiveReducedMotion,
+      largeText: state.largeText,
+      language: state.language,
+      themeMode: state.themeMode,
+    });
+
+    sceneManager?.setQuality(effectiveQuality);
+    sceneManager?.setReducedMotion(effectiveReducedMotion);
+    mediaController?.syncAll();
+    progressRail.syncCompletedChapters(state.completedChapters);
+    nav.updateLanguage(state.language);
+    chapterUI.rerenderForMode();
+    chapterUI.syncLanguage();
+    mediaController?.refresh();
+    observeRevealTargets();
+    scamLab?.rerender();
+    a11yControls.sync({
+      quality: effectiveQuality,
+      reducedMotion: effectiveReducedMotion,
+      largeText: state.largeText,
+      language: state.language,
+      themeMode: state.themeMode,
+      soundEnabled: state.soundEnabled,
+    });
+    authModal?.syncLanguage();
+    lisaChat?.syncContext();
+    ScrollTrigger.refresh();
+  }
+
+  lisaChat = initLisaVoiceAgent({
+    getAudienceMode: () => state.audienceMode,
+    getLanguage: () => state.language,
+    onAudienceModeChange(nextMode) {
+      if (nextMode === state.audienceMode) return;
+      state.audienceMode = nextMode;
+      document.documentElement.setAttribute('data-mode', nextMode);
+      saveProgressState(state);
+      progressSync.syncPreferences(state);
+      chapterUI.rerenderForMode();
+      mediaController?.refresh();
+      observeRevealTargets();
+      ScrollTrigger.refresh();
+    },
+    onLanguageChange(nextLang) {
+      if (nextLang !== 'en' && nextLang !== 'kn') return;
+      if (nextLang === state.language) return;
+      state.language = nextLang;
+      saveProgressState(state);
+      progressSync.syncPreferences(state);
+      applyAccessibilityAttributes({
+        reducedMotion: effectiveReducedMotion,
+        largeText: state.largeText,
+        language: state.language,
+        themeMode: state.themeMode,
+      });
+      nav.updateLanguage(nextLang);
+      chapterUI.syncLanguage();
+      mediaController?.refresh();
+      observeRevealTargets();
+      scamLab?.rerender();
+      a11yControls.sync({
+        quality: effectiveQuality,
+        reducedMotion: effectiveReducedMotion,
+        largeText: state.largeText,
+        language: state.language,
+        themeMode: state.themeMode,
+        soundEnabled: state.soundEnabled,
+      });
+      authModal?.syncLanguage();
+      ScrollTrigger.refresh();
+    },
+    onOpenChange(isOpen) {
+      if (isOpen) {
+        sceneManager?.pause();
+      } else {
+        sceneManager?.resume();
+      }
+    },
+  });
+
+  authModal = initAuthModal({
+    getLanguage: () => state.language,
+    onRetrySync() {
+      progressSync.retryPending();
+    },
+    async onAuthStateChanged({ user }) {
+      if (user) {
+        const result = await progressSync.handleSignIn(
+          user,
+          {
+            ...state,
+            completedChapters: [...state.completedChapters],
+            labAnswers: { ...state.labAnswers },
+          },
+          () => state
+        );
+        if (result?.updatedFromCloud && result.state) {
+          applyCloudMergedState(result.state);
+        }
+      } else {
+        progressSync.handleSignOut();
+      }
     },
   });
 
@@ -315,9 +455,9 @@ function bootstrap() {
     const id = sec.getAttribute('data-section');
     const theme = sec.getAttribute('data-theme');
     const activate = () => {
+      document.body.dataset.activeSection = id;
       nav.setActiveSection(id);
       progressRail.setActiveSection(id);
-      setActiveAudioSection(id);
       if (siteHeader) {
         siteHeader.classList.toggle('is-light', theme === 'light');
       }
@@ -351,26 +491,10 @@ function bootstrap() {
     }
   }
 
-  document.addEventListener('visibilitychange', () => {
-    setAmbientSoundEnabled(!document.hidden && state.soundEnabled);
-  });
-
-  if (state.soundEnabled) {
-    const resumeAudioOnGesture = () => {
-      if (state.soundEnabled) {
-        setAmbientSoundEnabled(true);
-        mediaController.syncAll();
-      }
-      window.removeEventListener('pointerdown', resumeAudioOnGesture);
-      window.removeEventListener('keydown', resumeAudioOnGesture);
-    };
-    window.addEventListener('pointerdown', resumeAudioOnGesture, { once: true });
-    window.addEventListener('keydown', resumeAudioOnGesture, { once: true });
-  }
-
   observeRevealTargets();
   nav.updateLanguage(state.language);
   document.documentElement.dataset.topicsConfigured = String(CHAPTERS.length);
 }
 
 bootstrap();
+
