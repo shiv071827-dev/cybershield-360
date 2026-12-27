@@ -13,26 +13,25 @@ export function initAccessibilityControls({
   effectiveQuality,
   effectiveReducedMotion,
   onThemeModeChange,
-  onSoundChange,
   onQualityChange,
   onReducedMotionChange,
   onLargeTextChange,
   onLanguageChange,
   onResetProgress,
+  onResetLisaMemory,
 }) {
   const triggerBtn = document.getElementById('a11y-trigger');
   const panel = document.getElementById('a11y-panel');
   const closeBtn = document.getElementById('a11y-close');
 
-  const headerSoundBtn = document.getElementById('sound-toggle-btn');
   const themeContainer = document.getElementById('a11y-theme-options');
-  const soundBtn = document.getElementById('a11y-sound-toggle');
   const qualityContainer = document.getElementById('a11y-quality-options');
   const reducedMotionBtn = document.getElementById('a11y-reduced-motion');
   const largeTextBtn = document.getElementById('a11y-large-text');
   const languageContainer = document.getElementById('a11y-language-options');
   const langNoticeEl = document.getElementById('a11y-lang-notice');
   const resetBtn = document.getElementById('a11y-reset-progress');
+  const resetLisaBtn = document.getElementById('a11y-reset-lisa-memory');
 
   function togglePanel(open) {
     if (!panel || !triggerBtn) return;
@@ -144,8 +143,7 @@ export function initAccessibilityControls({
         renderQualityOptions(state.quality || effectiveQuality);
         syncToggleButtons(
           reducedMotionBtn?.getAttribute('aria-pressed') === 'true',
-          largeTextBtn?.getAttribute('aria-pressed') === 'true',
-          state.soundEnabled
+          largeTextBtn?.getAttribute('aria-pressed') === 'true'
         );
         announceToScreenReader(
           lang === 'kn' ? 'Kannada language enabled.' : 'English language enabled.'
@@ -154,7 +152,7 @@ export function initAccessibilityControls({
     });
   }
 
-  function syncToggleButtons(isReduced, isLarge, isSound) {
+  function syncToggleButtons(isReduced, isLarge) {
     const lang = state.language;
     const onLabel = t('a11y.on', lang, 'On');
     const offLabel = t('a11y.off', lang, 'Off');
@@ -167,52 +165,17 @@ export function initAccessibilityControls({
       largeTextBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
       largeTextBtn.querySelector('[data-toggle-state]').textContent = isLarge ? onLabel : offLabel;
     }
-    if (soundBtn) {
-      soundBtn.setAttribute('aria-pressed', isSound ? 'true' : 'false');
-      soundBtn.querySelector('[data-toggle-state]').textContent = isSound ? onLabel : offLabel;
-    }
-    if (headerSoundBtn) {
-      headerSoundBtn.setAttribute('aria-pressed', isSound ? 'true' : 'false');
-      headerSoundBtn.setAttribute(
-        'aria-label',
-        isSound
-          ? t('nav.soundMuteLabel', lang, 'Mute background video sound')
-          : t('nav.soundUnmuteLabel', lang, 'Unmute background video sound')
-      );
-      const iconEl = headerSoundBtn.querySelector('[data-sound-icon]');
-      const textEl = headerSoundBtn.querySelector('[data-sound-label]');
-      if (iconEl) iconEl.textContent = isSound ? '🔊' : '🔇';
-      if (textEl) {
-        textEl.textContent = isSound
-          ? t('nav.soundOn', lang, 'Sound On')
-          : t('nav.soundOff', lang, 'Sound Off');
-      }
-    }
   }
 
   renderThemeOptions(state.themeMode, state.language);
   renderQualityOptions(effectiveQuality);
   renderLanguageOptions(state.language);
-  syncToggleButtons(effectiveReducedMotion, state.largeText, state.soundEnabled);
-
-  const handleSoundToggle = () => {
-    const next = !state.soundEnabled;
-    onSoundChange(next);
-    syncToggleButtons(
-      reducedMotionBtn?.getAttribute('aria-pressed') === 'true',
-      largeTextBtn?.getAttribute('aria-pressed') === 'true',
-      next
-    );
-    announceToScreenReader(`Sound ${next ? 'on' : 'off'}.`);
-  };
-
-  soundBtn?.addEventListener('click', handleSoundToggle);
-  headerSoundBtn?.addEventListener('click', handleSoundToggle);
+  syncToggleButtons(effectiveReducedMotion, state.largeText);
 
   reducedMotionBtn?.addEventListener('click', () => {
     const next = reducedMotionBtn.getAttribute('aria-pressed') !== 'true';
     onReducedMotionChange(next);
-    syncToggleButtons(next, state.largeText, state.soundEnabled);
+    syncToggleButtons(next, state.largeText);
     announceToScreenReader(`Reduced motion ${next ? 'enabled' : 'disabled'}.`);
   });
 
@@ -221,8 +184,7 @@ export function initAccessibilityControls({
     onLargeTextChange(next);
     syncToggleButtons(
       reducedMotionBtn?.getAttribute('aria-pressed') === 'true',
-      next,
-      state.soundEnabled
+      next
     );
     announceToScreenReader(`Larger text ${next ? 'enabled' : 'disabled'}.`);
   });
@@ -232,12 +194,17 @@ export function initAccessibilityControls({
     announceToScreenReader('Learning progress has been reset.');
   });
 
+  resetLisaBtn?.addEventListener('click', () => {
+    onResetLisaMemory?.();
+    announceToScreenReader('Lisa user name and session memory cleared.');
+  });
+
   return {
-    sync({ quality, reducedMotion, largeText, language, themeMode, soundEnabled }) {
+    sync({ quality, reducedMotion, largeText, language, themeMode }) {
       renderThemeOptions(themeMode, language);
       renderQualityOptions(quality);
       renderLanguageOptions(language);
-      syncToggleButtons(reducedMotion, largeText, soundEnabled);
+      syncToggleButtons(reducedMotion, largeText);
     },
   };
 }

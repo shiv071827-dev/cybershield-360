@@ -84,6 +84,19 @@ export class SceneManager {
   }
 
   handleVisibilityChange() {
+    this.isPaused = document.hidden || Boolean(this.externallyPaused);
+    if (!this.isPaused) {
+      this.clock.getDelta();
+    }
+  }
+
+  pause() {
+    this.externallyPaused = true;
+    this.isPaused = true;
+  }
+
+  resume() {
+    this.externallyPaused = false;
     this.isPaused = document.hidden;
     if (!this.isPaused) {
       this.clock.getDelta();

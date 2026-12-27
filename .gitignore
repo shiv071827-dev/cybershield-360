@@ -7,3 +7,11 @@ dist/
 .DS_Store
 Thumbs.db
 .vscode/
+server/lisa_voice_agent/.venv/
+server/lisa_voice_agent/models/
+server/lisa_voice_agent/bin/
+server/lisa_voice_agent/__pycache__/
+server/lisa_voice_agent/benchmarks/
+*.gguf
+*.onnx
+*.safetensors

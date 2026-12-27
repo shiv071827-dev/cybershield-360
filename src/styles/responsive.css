@@ -112,7 +112,8 @@
     padding: 0 14px;
   }
 
-  .icon-btn__text {
+  .icon-btn__text,
+  .account-sync-pill {
     display: none;
   }
 
@@ -201,5 +202,247 @@
   .hero-pillars {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .auth-modal {
+    padding: 12px;
+  }
+
+  .auth-modal__dialog {
+    padding: 18px 16px;
+  }
+
+  .lisa-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 8px 14px 8px 10px;
+  }
+
+  .lisa-drawer__header {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .lisa-drawer__controls {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
+  .lisa-workspace,
+  .lisa-drawer[data-lisa-mode="voice"] .lisa-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .lisa-topic-rail {
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 7px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .lisa-topic-list {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .lisa-topic-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 6px 10px;
+  }
+
+  .lisa-avatar-panel {
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    min-height: 158px;
+    max-height: 186px;
+  }
+
+  .lisa-drawer[data-lisa-mode="voice"] .lisa-avatar-panel {
+    min-height: 196px;
+    max-height: 230px;
+  }
+
+  .lisa-portrait-stage {
+    padding: 8px 12px;
+  }
+
+  .lisa-portrait-frame {
+    width: min(84px, 22vw);
+    border-radius: 16px;
+  }
+
+  .lisa-drawer[data-lisa-mode="voice"] .lisa-portrait-frame {
+    width: min(114px, 30vw);
+  }
+
+  .lisa-avatar-hud {
+    padding: 7px 12px;
+  }
+
+  .lisa-avatar-hud__hint {
+    margin: 4px 0 4px;
+    font-size: 0.72rem;
+  }
+
+  .lisa-conversation-pane {
+    overflow-y: auto;
+  }
+
+  .lisa-privacy-notice {
+    padding: 7px 14px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .lisa-drawer[data-lisa-mode="voice"] .lisa-privacy-notice {
+    display: none;
+  }
+
+  .lisa-voice-studio {
+    max-height: none;
+    overflow-y: visible;
+    padding: 12px 14px;
+  }
+
+  .lisa-message-log {
+    overflow-y: visible;
+    flex: 1 0 auto;
+    padding: 12px 14px;
+  }
+
+  .lisa-voice-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lisa-composer {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    padding: 10px 14px;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 761px) {
+  .lisa-drawer__header {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    padding: 10px 16px;
+  }
+
+  .lisa-drawer__controls {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  /* Keep 2-column side-by-side Portrait | Conversation so vertical space stays generous */
+  .lisa-workspace,
+  .lisa-drawer[data-lisa-mode="voice"] .lisa-workspace {
+    grid-template-columns: minmax(250px, 38%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .lisa-topic-rail {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 8px 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .lisa-topic-list {
+    flex-direction: row;
+  }
+
+  .lisa-topic-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .lisa-portrait-frame {
+    width: min(240px, 78%);
+  }
+
+  .lisa-voice-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) and (min-width: 421px) {
+  .lisa-drawer__header {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .lisa-drawer__controls {
+    justify-content: flex-start;
+  }
+
+  .lisa-workspace,
+  .lisa-drawer[data-lisa-mode="voice"] .lisa-workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+
+  .lisa-topic-rail {
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 8px 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .lisa-topic-list {
+    flex-direction: row;
+  }
+
+  .lisa-topic-btn {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .lisa-avatar-panel {
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    min-height: 184px;
+    max-height: 224px;
+  }
+
+  .lisa-portrait-stage {
+    padding: 10px 14px;
+  }
+
+  .lisa-portrait-frame {
+    width: min(110px, 24vw);
+    border-radius: 18px;
+  }
+
+  .lisa-conversation-pane {
+    overflow-y: auto;
+  }
+
+  .lisa-voice-studio {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .lisa-message-log {
+    overflow-y: visible;
+    flex: 1 0 auto;
+  }
+
+  .lisa-composer {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+  }
+
+  .lisa-voice-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

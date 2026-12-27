@@ -44,6 +44,7 @@ export function initChapterContent({
   getReducedMotion,
   onAudienceModeChange,
   onToggleChapterComplete,
+  onExplainChapterWithLisa,
 }) {
   // 1. Hero Content (supports EN / KN)
   function syncHeroText() {
@@ -288,6 +289,17 @@ export function initChapterContent({
                   )}</span>
                 </button>
 
+                <button
+                  type="button"
+                  class="chapter-lisa-btn"
+                  data-chapter-lisa="${chapter.id}"
+                  data-chapter-number="${chapter.number}"
+                  data-chapter-title="${chapter.title}"
+                >
+                  <span aria-hidden="true">🎙</span>
+                  <span>${t('chapter.askLisa', lang, 'Let Lisa Explain This Chapter')}</span>
+                </button>
+
                 <div class="chapter-pager">
                   ${
                     prevChapter
@@ -325,6 +337,17 @@ export function initChapterContent({
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-pager-target');
         scrollToSection(target, { reducedMotion: getReducedMotion() });
+      });
+    });
+
+    host.querySelectorAll('[data-chapter-lisa]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chapterId = btn.getAttribute('data-chapter-lisa');
+        const chapterNumber = btn.getAttribute('data-chapter-number') || '';
+        const chapterTitle = btn.getAttribute('data-chapter-title') || '';
+        if (typeof onExplainChapterWithLisa === 'function') {
+          onExplainChapterWithLisa({ chapterId, chapterNumber, chapterTitle });
+        }
       });
     });
   }
@@ -383,21 +406,27 @@ export function initChapterContent({
 
             <div class="helpline-grid" aria-label="Official reporting helplines">
               ${guideData.helplines
-                .map((h) =>
-                  h.href
-                    ? `
-                  <a class="helpline-box helpline-box--link" href="${h.href}" target="_blank" rel="noopener noreferrer">
-                    <span class="helpline-box__title">${h.title}</span>
-                    <strong>${h.value} ↗</strong>
-                    <span class="helpline-box__detail">${h.detail}</span>
-                  </a>`
-                    : `
+                .map((h) => {
+                  if (!h.href) {
+                    return `
                   <div class="helpline-box">
                     <span class="helpline-box__title">${h.title}</span>
-                    <strong>${h.value}</strong>
+                    <strong class="helpline-box__value">${h.value}</strong>
                     <span class="helpline-box__detail">${h.detail}</span>
-                  </div>`
-                )
+                  </div>`;
+                  }
+                  const isTel = h.href.startsWith('tel:');
+                  return `
+                  <a class="helpline-box helpline-box--link" href="${h.href}"${
+                    isTel ? '' : ' target="_blank" rel="noopener noreferrer"'
+                  }>
+                    <span class="helpline-box__title">${h.title}</span>
+                    <strong class="helpline-box__value"><span>${h.value}</span>${
+                      isTel ? '' : '<span class="helpline-box__arrow" aria-hidden="true">↗</span>'
+                    }</strong>
+                    <span class="helpline-box__detail">${h.detail}</span>
+                  </a>`;
+                })
                 .join('')}
             </div>
           </div>

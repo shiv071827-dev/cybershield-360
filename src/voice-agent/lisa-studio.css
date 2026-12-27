@@ -1,0 +1,2049 @@
+/* ==========================================================================
+   CYBERSHIELD 360 — LISA VOICE AGENT STUDIO & FLOAT ORB (SCOPED LIGHT STUDIO)
+   ========================================================================== */
+
+.cs-lisa-studio[hidden],
+.cs-lisa-float[hidden],
+.cs-lisa-mobile-fab[hidden] {
+  display: none !important;
+}
+
+.cs-lisa-studio {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: clip;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-family: "Inter", "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  transition: background-image 0.45s ease;
+}
+
+.cs-lisa-studio[data-mode="student"] {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.09), transparent 46%),
+    radial-gradient(circle at 84% 20%, rgba(79, 70, 229, 0.08), transparent 44%);
+}
+
+.cs-lisa-studio[data-mode="junior"] {
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(251, 191, 36, 0.14), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(251, 146, 60, 0.11), transparent 44%);
+}
+
+.cs-lisa-studio[data-mode="senior"] {
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(20, 184, 166, 0.11), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.08), transparent 44%);
+}
+
+.cs-lisa-studio *,
+.cs-lisa-float * {
+  box-sizing: border-box;
+}
+
+.cs-lisa-display {
+  font-family: "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+}
+
+.cs-lisa-mono {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Header */
+.cs-lisa-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.cs-lisa-header__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cs-lisa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.cs-lisa-brand__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+.cs-lisa-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.cs-lisa-nav__btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 2px;
+  color: inherit;
+  font-weight: inherit;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.cs-lisa-nav__btn:hover {
+  color: #0f172a;
+}
+
+.cs-lisa-nav__btn.is-active {
+  color: #2563eb;
+  font-weight: 700;
+  border-bottom-color: #2563eb;
+}
+
+.cs-lisa-nav__tel {
+  color: #475569;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-lisa-nav__tel:hover {
+  color: #d97706;
+}
+
+.cs-lisa-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cs-lisa-call-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+  white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cs-lisa-call-pill:hover {
+  filter: brightness(1.06);
+}
+
+.cs-lisa-call-pill.is-active {
+  background: #e11d48;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+}
+
+.cs-lisa-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cs-lisa-close:hover {
+  background: #f1f5f9;
+  border-color: #64748b;
+}
+
+/* Main Workspace */
+.cs-lisa-main {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 28px 36px;
+  flex: 1;
+}
+
+.cs-lisa-banner {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cs-lisa-banner--info {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.cs-lisa-banner--warn {
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.cs-lisa-banner__dismiss {
+  border: 0;
+  background: transparent;
+  color: #92400e;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.cs-lisa-banner__dismiss:hover {
+  background: #fef3c7;
+}
+
+.cs-lisa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.cs-lisa-left-col {
+  position: sticky;
+  top: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-lisa-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Mode Bar + Hero Card */
+.cs-lisa-hero-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cs-lisa-mode-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cs-lisa-mode-tab {
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  color: #475569;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.cs-lisa-mode-tab:hover {
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.cs-lisa-mode-tab.is-active[data-tab-mode="junior"] {
+  background: linear-gradient(90deg, #fbbf24, #f97316);
+  color: #ffffff;
+}
+
+.cs-lisa-mode-tab.is-active[data-tab-mode="student"] {
+  background: linear-gradient(90deg, #2563eb, #4f46e5);
+  color: #ffffff;
+}
+
+.cs-lisa-mode-tab.is-active[data-tab-mode="senior"] {
+  background: linear-gradient(90deg, #10b981, #0d9488);
+  color: #ffffff;
+}
+
+.cs-lisa-float-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cs-lisa-float-btn:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+/* Studio Hero Card */
+.cs-lisa-hero-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 525px;
+  border-radius: 24px;
+  padding: 24px 26px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(165deg, #ffffff 0%, #fafdfe 55%, #eef4ff 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 55px -20px rgba(37, 99, 235, 0.18);
+  transition: all 0.25s ease;
+}
+
+.cs-lisa-studio[data-mode="junior"] .cs-lisa-hero-card {
+  border-color: rgba(253, 230, 138, 0.9);
+  background: linear-gradient(165deg, #ffffff 0%, #fffdf7 52%, #fff5eb 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 50px -20px rgba(249, 115, 22, 0.18);
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-hero-card {
+  border-color: rgba(153, 246, 228, 0.95);
+  background: linear-gradient(165deg, #ffffff 0%, #f8fffe 55%, #ecfdf5 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 50px -20px rgba(13, 148, 136, 0.18);
+}
+
+.cs-lisa-hero-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cs-lisa-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cs-lisa-status-pill.is-fallback {
+  border-color: #fde68a;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.cs-lisa-status-pill.is-junior {
+  border-color: #fed7aa;
+  background: #fff7ed;
+  color: #9a3412;
+}
+
+.cs-lisa-status-pill.is-senior {
+  border-color: #99f6e4;
+  background: #f0fdfa;
+  color: #115e59;
+}
+
+.cs-lisa-roleplay-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #b45309;
+  margin-left: 8px;
+}
+
+.cs-lisa-card-reset {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cs-lisa-card-reset:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Progressive Highlight Transcript */
+.cs-lisa-hero-transcript {
+  min-height: 86px;
+  margin-top: 14px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.cs-lisa-hero-transcript p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-hero-transcript p {
+  font-size: 1.48rem;
+}
+
+.cs-lisa-transcript-earlier {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.cs-lisa-transcript-recent {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Sub-mode tabs (Boy/Girl/Wave, Man Senior Citizen/Woman Senior Citizen/Calm Wave) */
+.cs-lisa-submode-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.cs-lisa-submode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: rgba(248, 250, 252, 0.92);
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-submode-tabs {
+  border-color: rgba(153, 246, 228, 0.85);
+  background: rgba(240, 253, 250, 0.72);
+  padding: 6px;
+  gap: 6px;
+}
+
+.cs-lisa-submode-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 7px 13px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: transparent;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-submode-btn {
+  min-height: 44px;
+  padding: 8px 15px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #134e4a;
+}
+
+.cs-lisa-submode-btn.is-active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  outline: 1px solid #bfdbfe;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-submode-btn.is-active {
+  color: #115e59;
+  outline-color: #5eead4;
+}
+
+/* Center Visual Stage (Buddy / Person Avatar / Silk Waveform) */
+.cs-lisa-stage {
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 205px;
+}
+
+.cs-lisa-canvas-box {
+  width: 100%;
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cs-lisa-canvas-box--buddy {
+  width: 268px;
+  height: 205px;
+  border-radius: 18px;
+}
+
+.cs-lisa-canvas-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Junior 5-Buddy Picker */
+.cs-lisa-buddy-picker {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.cs-lisa-buddy-label {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(194, 65, 12, 0.85);
+}
+
+.cs-lisa-buddy-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.cs-lisa-buddy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.8);
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cs-lisa-buddy-btn.is-active {
+  border-color: #fdba74;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(249, 115, 22, 0.18);
+}
+
+.cs-lisa-buddy-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Person Avatar Stage (Boy/Girl/Man Senior Citizen/Woman Senior Citizen) */
+.cs-lisa-person-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cs-lisa-person-btn {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease-out;
+}
+
+.cs-lisa-person-halo {
+  position: absolute;
+  inset: -12px;
+  border-radius: 999px;
+  filter: blur(22px);
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.cs-lisa-person-ring {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid rgba(37, 99, 235, 0.55);
+  box-shadow: 0 14px 34px -12px rgba(37, 99, 235, 0.45);
+}
+
+.cs-lisa-person-stage--compact .cs-lisa-person-ring {
+  width: 112px;
+  height: 112px;
+}
+
+.cs-lisa-person-stage[data-persona="girl"] .cs-lisa-person-ring {
+  border-color: rgba(79, 70, 229, 0.55);
+}
+
+.cs-lisa-person-stage[data-persona="man-senior"] .cs-lisa-person-ring {
+  border-color: rgba(16, 185, 129, 0.6);
+}
+
+.cs-lisa-person-stage[data-persona="woman-senior"] .cs-lisa-person-ring {
+  border-color: rgba(13, 148, 136, 0.6);
+}
+
+.cs-lisa-person-stage.is-alert .cs-lisa-person-ring {
+  border-color: #e11d48;
+  box-shadow: 0 14px 38px -10px rgba(225, 29, 72, 0.55);
+}
+
+.cs-lisa-person-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.cs-lisa-person-ring img.object-cover {
+  object-fit: cover;
+}
+
+.cs-lisa-person-ring img.object-top {
+  object-position: top;
+}
+
+.cs-lisa-alert-badge {
+  position: absolute;
+  bottom: -2px;
+  right: 2px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+}
+
+.cs-lisa-eq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 18px;
+}
+
+.cs-lisa-eq span {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: height 0.08s ease;
+}
+
+.cs-lisa-person-meta {
+  text-align: center;
+}
+
+.cs-lisa-person-meta strong {
+  display: block;
+  font-size: 0.8rem;
+  color: #0f172a;
+}
+
+.cs-lisa-person-meta span {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+/* Center Mic Button */
+.cs-lisa-mic-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.cs-lisa-mic-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  border: 0;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.55);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cs-lisa-mic-btn:hover {
+  transform: scale(1.05);
+}
+
+.cs-lisa-studio[data-mode="junior"] .cs-lisa-mic-btn {
+  background: linear-gradient(135deg, #fbbf24, #f97316, #f43f5e);
+  box-shadow: 0 12px 28px -8px rgba(249, 115, 22, 0.55);
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-mic-btn {
+  background: linear-gradient(135deg, #10b981, #0d9488);
+  box-shadow: 0 12px 28px -8px rgba(13, 148, 136, 0.5);
+}
+
+.cs-lisa-state-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Action Controls + Prompt Input */
+.cs-lisa-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cs-lisa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.cs-lisa-btn:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.cs-lisa-btn--primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.cs-lisa-btn--primary:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.cs-lisa-btn--danger {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.cs-lisa-btn--danger:hover {
+  background: #be123c;
+  color: #ffffff;
+}
+
+.cs-lisa-btn--interrupt {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.cs-lisa-btn.is-muted {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.cs-lisa-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.cs-lisa-input-form:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.cs-lisa-input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 7px 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-input {
+  font-size: 1rem;
+}
+
+.cs-lisa-send {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 0;
+  background: #2563eb;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-lisa-send:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Right-Column Glass Cards */
+.cs-lisa-glass-card {
+  border-radius: 18px;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -10px rgba(15, 23, 42, 0.07);
+}
+
+.cs-lisa-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.cs-lisa-card-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-lisa-mini-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cs-lisa-mini-btn.is-on {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* Live Captions Feed */
+.cs-lisa-captions-feed {
+  margin-top: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-captions-feed {
+  max-height: 265px;
+}
+
+.cs-lisa-cap-empty {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.cs-lisa-cap-sys {
+  margin: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.cs-lisa-cap-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cs-lisa-cap-turn.is-lisa {
+  align-items: flex-start;
+}
+
+.cs-lisa-cap-turn.is-user {
+  align-items: flex-end;
+}
+
+.cs-lisa-cap-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.cs-lisa-cap-turn.is-lisa .cs-lisa-cap-meta {
+  color: #1d4ed8;
+}
+
+.cs-lisa-cap-bubble {
+  margin: 0;
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.cs-lisa-cap-turn.is-lisa .cs-lisa-cap-bubble {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.cs-lisa-cap-turn.is-user .cs-lisa-cap-bubble {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-cap-turn.is-lisa .cs-lisa-cap-bubble {
+  background: rgba(240, 253, 250, 0.9);
+  border-color: rgba(153, 246, 228, 0.85);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+/* Segmented Controls & Deck */
+.cs-lisa-seg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.cs-lisa-seg-btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 6px;
+  background: transparent;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.cs-lisa-seg-btn.is-active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  outline: 1px solid #e2e8f0;
+}
+
+.cs-lisa-seg-btn small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.cs-lisa-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.cs-lisa-switch[aria-checked="true"] {
+  background: #f59e0b;
+  border-color: #f59e0b;
+}
+
+.cs-lisa-switch__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: translateX(2px);
+  transition: transform 0.16s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.cs-lisa-switch[aria-checked="true"] .cs-lisa-switch__thumb {
+  transform: translateX(22px);
+}
+
+.cs-lisa-scenario-btn {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  margin-top: 8px;
+}
+
+.cs-lisa-scenario-btn.is-active {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #0f172a;
+}
+
+.cs-lisa-scenario-btn strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+.cs-lisa-scenario-btn span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+
+.cs-lisa-chip-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cs-lisa-prompt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.cs-lisa-prompt-btn:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.cs-lisa-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.cs-lisa-topic-pill {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.cs-lisa-topic-pill:hover {
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+
+.cs-lisa-urgent-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid #fde68a;
+  background: rgba(255, 251, 235, 0.92);
+}
+
+.cs-lisa-urgent-strip a {
+  color: #92400e;
+  text-decoration: underline;
+}
+
+.cs-lisa-dial-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #f59e0b;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cs-lisa-dial-btn:hover {
+  background: #d97706;
+}
+
+.cs-lisa-sources-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.cs-lisa-source-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  text-decoration: none;
+}
+
+.cs-lisa-source-card:hover {
+  border-color: #93c5fd;
+  background: #ffffff;
+}
+
+.cs-lisa-source-card strong {
+  font-size: 0.8rem;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.cs-lisa-source-card span {
+  font-size: 0.72rem;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Float Orb Mini-Card */
+.cs-lisa-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 240;
+  width: 356px;
+  max-width: calc(100vw - 24px);
+  border-radius: 24px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 24px 60px -18px rgba(30, 64, 175, 0.24);
+  color: #0f172a;
+  font-family: "Inter", "Plus Jakarta Sans", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-lisa-float__stage {
+  min-height: 138px;
+  border-radius: 16px;
+  border: 1px solid #f1f5f9;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cs-lisa-mobile-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 240;
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.28);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1023px) {
+  .cs-lisa-grid {
+    grid-template-columns: 1fr;
+  }
+  .cs-lisa-left-col {
+    position: static;
+  }
+  .cs-lisa-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-lisa-header__inner,
+  .cs-lisa-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .cs-lisa-hero-card {
+    padding: 18px;
+    min-height: 460px;
+  }
+  .cs-lisa-float {
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
+
+/* ==========================================================================
+   6 INTERACTIVE UPGRADES: MEMORY CHIP, MICRO-STATES, PANIC MODE,
+   DO/DON'T SCAM CARDS, VOICE QUIZ + CERTIFICATE, MULTIMODAL SCANNER
+   ========================================================================== */
+
+/* 1. Editable User Name Chip */
+.cs-lisa-name-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-lisa-name-chip:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.cs-lisa-name-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cs-lisa-name-input {
+  width: 108px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #3b82f6;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+/* 2. Animated Avatar Micro-States */
+.cs-lisa-stage {
+  --lisa-vol: 0;
+  position: relative;
+}
+
+.cs-lisa-stage-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26px;
+  padding: 6px;
+  transition: box-shadow 0.14s ease, border-color 0.2s ease, transform 0.12s ease;
+}
+
+.cs-lisa-stage[data-has-person="true"] .cs-lisa-stage-ring {
+  border-radius: 999px;
+}
+
+.cs-lisa-stage-ring[data-micro-state="idle"] {
+  border: 2px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.cs-lisa-stage-ring[data-micro-state="listening"] {
+  border: 2px solid rgba(14, 165, 233, 0.7);
+  animation: cs-lisa-listen-pulse 1.9s ease-in-out infinite;
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-stage-ring[data-micro-state="listening"] {
+  border-color: rgba(16, 185, 129, 0.75);
+}
+
+@keyframes cs-lisa-listen-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.28), 0 0 18px rgba(16, 185, 129, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0.04), 0 0 28px rgba(16, 185, 129, 0.34);
+  }
+}
+
+.cs-lisa-stage-ring[data-micro-state="searching"] {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    conic-gradient(from var(--cs-shimmer-angle, 0deg), #2563eb, #06b6d4, #a855f7, #f59e0b, #2563eb) border-box;
+  animation: cs-lisa-shimmer-spin 1.6s linear infinite;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.28);
+}
+
+@property --cs-shimmer-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cs-lisa-shimmer-spin {
+  to {
+    --cs-shimmer-angle: 360deg;
+  }
+}
+
+.cs-lisa-stage-ring[data-micro-state="warning"] {
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.18), 0 0 28px rgba(249, 115, 22, 0.38);
+  animation: cs-lisa-warn-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes cs-lisa-warn-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22), 0 0 22px rgba(249, 115, 22, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 11px rgba(245, 158, 11, 0.08), 0 0 34px rgba(249, 115, 22, 0.48);
+  }
+}
+
+.cs-lisa-stage-ring[data-micro-state="speaking"] {
+  border: 2.5px solid #2563eb;
+  box-shadow:
+    0 0 0 calc(4px + var(--lisa-vol) * 14px) rgba(37, 99, 235, 0.2),
+    0 0 calc(16px + var(--lisa-vol) * 28px) rgba(59, 130, 246, 0.42);
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-stage-ring[data-micro-state="speaking"] {
+  border-color: #0d9488;
+  box-shadow:
+    0 0 0 calc(4px + var(--lisa-vol) * 14px) rgba(13, 148, 136, 0.22),
+    0 0 calc(16px + var(--lisa-vol) * 28px) rgba(16, 185, 129, 0.42);
+}
+
+.cs-lisa-studio[data-mode="junior"] .cs-lisa-stage-ring[data-micro-state="speaking"] {
+  border-color: #f97316;
+  box-shadow:
+    0 0 0 calc(4px + var(--lisa-vol) * 14px) rgba(249, 115, 22, 0.22),
+    0 0 calc(16px + var(--lisa-vol) * 28px) rgba(251, 146, 60, 0.42);
+}
+
+.cs-lisa-micro-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.cs-lisa-micro-pill.is-warning {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+/* 3. Panic Mode ("Scammed? Help") Button + Emergency Overlay */
+.cs-lisa-panic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1.5px solid #e11d48;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.cs-lisa-panic-btn:hover {
+  background: #ffe4e6;
+  transform: translateY(-1px);
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-panic-btn {
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 0.9rem;
+  padding: 9px 15px;
+  box-shadow: 0 6px 18px rgba(225, 29, 72, 0.34);
+}
+
+.cs-lisa-studio[data-mode="senior"] .cs-lisa-panic-btn:hover {
+  background: #be123c;
+}
+
+.cs-lisa-panic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 280;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.cs-lisa-panic-card {
+  width: min(520px, calc(100vw - 24px));
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 2px solid #fda4af;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.4);
+  padding: 20px;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-lisa-panic-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cs-lisa-panic-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #9f1239;
+}
+
+.cs-lisa-panic-sub {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.cs-lisa-panic-call-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #dc2626;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 1.02rem;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.34);
+}
+
+.cs-lisa-panic-call-btn:hover {
+  background: #b91c1c;
+}
+
+.cs-lisa-panic-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.cs-lisa-panic-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.cs-lisa-panic-check input {
+  margin-top: 2px;
+  width: 18px;
+  height: 18px;
+  accent-color: #0d9488;
+  flex-shrink: 0;
+}
+
+.cs-lisa-panic-reminder {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.cs-lisa-panic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cs-lisa-panic-actions .cs-lisa-btn {
+  flex: 1 1 160px;
+  justify-content: center;
+}
+
+.cs-lisa-panic-portal-btn {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #1d4ed8;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Any Indian Language Chips & Research Visual Cards */
+.cs-lisa-lang-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cs-lisa-lang-chip {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.cs-lisa-lang-chip:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.cs-lisa-lang-chip.is-active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.cs-lisa-research-visual {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.cs-lisa-research-visual img {
+  width: 68px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 1px solid #cbd5e1;
+}
+
+.cs-lisa-research-visual strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #0f172a;
+}
+
+.cs-lisa-research-visual span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.cs-lisa-source-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+}
+
+.cs-lisa-source-badge--wiki {
+  background: #f1f5f9;
+  color: #334155 !important;
+}
+
+.cs-lisa-source-badge--yt {
+  background: #ffe4e6;
+  color: #be123c !important;
+}
+
+.cs-lisa-source-badge--gov {
+  background: #d1fae5;
+  color: #065f46 !important;
+}
+
+.cs-lisa-source-badge--news {
+  background: #dbeafe;
+  color: #1d4ed8 !important;
+}
+
+.cs-lisa-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cs-lisa-media-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  text-decoration: none;
+  color: #0f172a;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cs-lisa-media-btn:hover {
+  transform: translateY(-1px);
+  border-color: #2563eb;
+  box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.35);
+}
+
+.cs-lisa-media-btn strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cs-lisa-media-sub {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .cs-lisa-media-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 4. Visual "Do vs. Don't" Scam Card Pop-up */
+.cs-lisa-scam-card {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.16);
+}
+
+.cs-lisa-scam-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cs-lisa-scam-card__title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.cs-lisa-scam-card__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cs-lisa-scam-col {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.cs-lisa-scam-col--do {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+}
+
+.cs-lisa-scam-col--dont {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #881337;
+}
+
+.cs-lisa-scam-col strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.78rem;
+}
+
+.cs-lisa-scam-col ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.cs-lisa-scam-col li + li {
+  margin-top: 4px;
+}
+
+/* 5. Interactive 3-Question Quiz & Certificate */
+.cs-lisa-quiz-card {
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
+  border: 1.5px solid #93c5fd;
+  box-shadow: 0 12px 28px -14px rgba(37, 99, 235, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-lisa-quiz-score {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cs-lisa-quiz-q {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.45;
+}
+
+.cs-lisa-quiz-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cs-lisa-quiz-opt {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cs-lisa-quiz-opt:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.cs-lisa-quiz-opt.is-correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+.cs-lisa-quiz-opt.is-wrong {
+  border-color: #e11d48;
+  background: #fff1f2;
+  color: #9f1239;
+}
+
+.cs-lisa-cert-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(90deg, #059669, #0d9488);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -8px rgba(5, 150, 105, 0.5);
+}
+
+/* 6. + / Scan Button & Multimodal Scanner Drawer */
+.cs-lisa-mic-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.cs-lisa-scan-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.cs-lisa-scan-trigger:hover,
+.cs-lisa-scan-trigger.is-open {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.cs-lisa-scanner-box {
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  box-shadow: 0 8px 22px -12px rgba(37, 99, 235, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-lisa-scanner-textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font: inherit;
+  font-size: 0.84rem;
+  color: #0f172a;
+  resize: vertical;
+}
+
+.cs-lisa-scanner-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.cs-lisa-scanner-thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+
+.cs-lisa-scanner-flags {
+  margin: 0;
+  padding: 8px 12px 8px 26px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.8rem;
+}
+
+/* Mobile 360px+ Safety */
+@media (max-width: 640px) {
+  .cs-lisa-header__inner {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  .cs-lisa-header__actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cs-lisa-hero-topbar {
+    flex-wrap: wrap;
+  }
+  .cs-lisa-mode-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cs-lisa-mode-tab {
+    flex: 1;
+    padding: 7px 6px;
+    font-size: 0.78rem;
+  }
+  .cs-lisa-scam-card__cols {
+    grid-template-columns: 1fr;
+  }
+  .cs-lisa-call-pill span {
+    font-size: 0.76rem;
+  }
+}

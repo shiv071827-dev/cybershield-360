@@ -1,0 +1,76 @@
+﻿/* Default: Clean Light Mode */
+:root,
+[data-theme="light"] {
+  --bg-primary: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --accent-primary: #0284C7;
+  --accent-hover: #0369A1;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --border-color: #E2E8F0;
+  --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --btn-padding: 0.75rem 1.25rem;
+  --base-font-size: 16px;
+}
+
+/* Optional Dark Mode (original aesthetic) */
+[data-theme="dark"] {
+  --bg-primary: #0B1120;
+  --bg-surface: #1E293B;
+  --bg-elevated: #334155;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --accent-primary: #38BDF8;
+  --accent-hover: #0EA5E9;
+  --danger: #EF4444;
+  --success: #22C55E;
+  --border-color: #334155;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Senior Mode Override (High Contrast + Larger Tap Targets) */
+[data-mode="senior"] {
+  --text-primary: #000000;
+  --accent-primary: #005A9C;
+  --border-color: #64748B;
+  --btn-padding: 1rem 1.5rem;
+  --base-font-size: 19px;
+}
+
+[data-theme="dark"][data-mode="senior"] {
+  --text-primary: #FFFFFF;
+  --accent-primary: #7DD3FC;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: var(--base-font-size);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.cs-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  border-radius: 16px;
+}
+
+.cs-btn {
+  padding: var(--btn-padding);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.cs-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}

@@ -174,11 +174,11 @@ export function buildWorld(scene, qualityPreset) {
         phishingScene.update(elapsed, reducedMotion);
       }
       upiScene.group.visible = false;
-      scamLabPrism.group.visible = scrollT > 0.82 && scrollT < 0.93;
+      scamLabPrism.group.visible = scrollT > 0.82 && scrollT < 0.92;
       if (scamLabPrism.group.visible) {
         scamLabPrism.update(elapsed, reducedMotion);
       }
-      sanctuaryShield.group.visible = scrollT > 0.94;
+      sanctuaryShield.group.visible = scrollT > 0.955;
       if (sanctuaryShield.group.visible) {
         sanctuaryShield.update(elapsed, reducedMotion);
       }

@@ -9,10 +9,12 @@
  *   - alarm       : /media/audio-alarm.mp3       (12s — Alert chapters, FRAUDULENT)
  */
 
+const BASE_URL = String(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+
 export const AUDIO_TRACKS = {
-  cybershield: './media/audio-cybershield.mp3',
-  digitalData: './media/audio-digital-data.mp3',
-  alarm: './media/audio-alarm.mp3',
+  cybershield: `${BASE_URL}media/audio-cybershield.mp3`,
+  digitalData: `${BASE_URL}media/audio-digital-data.mp3`,
+  alarm: `${BASE_URL}media/audio-alarm.mp3`,
 };
 
 const SECTION_AUDIO_MAP = {

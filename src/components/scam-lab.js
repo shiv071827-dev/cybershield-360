@@ -2,7 +2,7 @@ import { SCAM_SCENARIOS, SCAM_VERDICTS } from '../data/scam-scenarios.js';
 import { SCAM_SCENARIOS_KN } from '../data/scam-scenarios-kn.js';
 import { t } from '../data/translations.js';
 import { announceToScreenReader } from '../utils/accessibility.js';
-import { playVerdictAudio, stopVerdictAudio } from '../utils/sound.js';
+import { soundEngine } from '../utils/soundEngine.js';
 
 function getLocalizedScenario(scenario, lang) {
   if (lang !== 'kn') return scenario;
@@ -178,7 +178,6 @@ export function initScamLab({ state, onAnswerSaved, onDiagnosticStateChange }) {
 
     root.querySelectorAll('[data-case-index]').forEach((tab) => {
       tab.addEventListener('click', () => {
-        stopVerdictAudio();
         currentIndex = Number(tab.getAttribute('data-case-index'));
         render();
       });
@@ -189,7 +188,7 @@ export function initScamLab({ state, onAnswerSaved, onDiagnosticStateChange }) {
         const verdict = btn.getAttribute('data-verdict');
         onAnswerSaved(scenario.id, verdict);
         const correctNow = verdict === scenario.correctVerdict;
-        playVerdictAudio(verdict, state.soundEnabled);
+        soundEngine.playScamLabVerdict(verdict);
         announceToScreenReader(
           correctNow
             ? `Correct. This message is ${scenario.correctVerdict}.`
@@ -202,7 +201,6 @@ export function initScamLab({ state, onAnswerSaved, onDiagnosticStateChange }) {
     const retryBtn = root.querySelector('[data-retry-case]');
     if (retryBtn) {
       retryBtn.addEventListener('click', () => {
-        stopVerdictAudio();
         onAnswerSaved(scenario.id, null);
         render();
       });
@@ -211,7 +209,6 @@ export function initScamLab({ state, onAnswerSaved, onDiagnosticStateChange }) {
     const nextBtn = root.querySelector('[data-next-scenario]');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        stopVerdictAudio();
         currentIndex = (currentIndex + 1) % SCAM_SCENARIOS.length;
         render();
       });
